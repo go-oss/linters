@@ -25,7 +25,7 @@ an interface, causing (*T).MarshalJSON to be silently skipped.`
 var Analyzer = &analysis.Analyzer{
 	Name:     "jsonmarshaller",
 	Doc:      doc,
-	URL:      "https://pkg.go.dev/github.com/go-oss/linters/linters/jsonmarshaller",
+	URL:      "https://pkg.go.dev/github.com/go-oss/linters/jsonmarshaller",
 	Requires: []*analysis.Analyzer{inspect.Analyzer},
 	Run:      run,
 }

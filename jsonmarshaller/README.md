@@ -54,7 +54,7 @@
 ### CLI (`singlechecker`)
 
 ```sh
-go install github.com/go-oss/linters/linters/jsonmarshaller/cmd/jsonmarshaller@latest
+go install github.com/go-oss/linters/jsonmarshaller/cmd/jsonmarshaller@latest
 ```
 
 ```sh
@@ -71,7 +71,7 @@ jsonmarshaller -fix ./...
 ### `analysis.Analyzer` としての利用
 
 ```go
-import "github.com/go-oss/linters/linters/jsonmarshaller"
+import "github.com/go-oss/linters/jsonmarshaller"
 
 // multichecker 等に組み込む場合:
 // jsonmarshaller.Analyzer

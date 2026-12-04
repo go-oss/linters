@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/go-oss/linters/linters/jsonmarshaller"
+	"github.com/go-oss/linters/jsonmarshaller"
 	"golang.org/x/tools/go/analysis/singlechecker"
 )
 

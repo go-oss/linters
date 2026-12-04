@@ -1,4 +1,4 @@
-MODULES := $(wildcard linters/*/go.mod)
+MODULES := $(wildcard */go.mod)
 MODULE_DIRS := $(patsubst %/go.mod,%,$(MODULES))
 
 .PHONY: all test vet fmt fmt-check fix fix-check check-work tidy build clean
@@ -18,10 +18,10 @@ vet:
 	done
 
 fmt:
-	gofmt -s -w linters
+	$(if $(MODULE_DIRS),gofmt -s -w $(MODULE_DIRS))
 
 fmt-check:
-	@unformatted=$$(gofmt -s -l linters); \
+	@unformatted=$$(if [ -n "$(MODULE_DIRS)" ]; then gofmt -s -l $(MODULE_DIRS); fi); \
 	if [ -n "$$unformatted" ]; then \
 		echo "Unformatted files:"; \
 		echo "$$unformatted"; \
@@ -44,7 +44,7 @@ check-work:
 	@actual=$$(go list -m -f '{{.Dir}}' | sort); \
 	expected=$$(for dir in $(MODULE_DIRS); do echo "$(CURDIR)/$$dir"; done | sort); \
 	if [ "$$actual" != "$$expected" ]; then \
-		echo "go.work is out of sync with linters/*/go.mod:"; \
+		echo "go.work is out of sync with */go.mod:"; \
 		echo "in go.work:"; \
 		echo "$$actual"; \
 		echo "on disk:"; \

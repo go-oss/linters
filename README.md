@@ -7,7 +7,7 @@
 
 | Linter | パッケージ / モジュール | 概要 | 自動修正 (`-fix`) |
 | --- | --- | --- | --- |
-| [jsonmarshaller](./linters/jsonmarshaller) | `github.com/go-oss/linters/linters/jsonmarshaller` | `encoding/json` (v1) で pointer receiver の `MarshalJSON` が実体渡しにより呼び出されない箇所を検知 | 対応 |
+| [jsonmarshaller](./jsonmarshaller) | `github.com/go-oss/linters/jsonmarshaller` | `encoding/json` (v1) で pointer receiver の `MarshalJSON` が実体渡しにより呼び出されない箇所を検知 | 対応 |
 
 ## 開発環境のセットアップ・コマンド
 
