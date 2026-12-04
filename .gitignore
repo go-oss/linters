@@ -1,0 +1,15 @@
+# Binaries
+bin/
+dist/
+
+# Test & coverage artifacts
+*.test
+*.out
+coverage.txt
+*.coverprofile
+
+# Editor / OS files
+.DS_Store
+.history/
+.idea/
+.vscode/
