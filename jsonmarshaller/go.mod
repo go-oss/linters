@@ -1,4 +1,4 @@
-module github.com/go-oss/linters/linters/jsonmarshaller
+module github.com/go-oss/linters/jsonmarshaller
 
 go 1.26.0
 

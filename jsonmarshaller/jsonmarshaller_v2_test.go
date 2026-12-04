@@ -6,7 +6,7 @@ import (
 	jsonv2 "encoding/json/v2"
 	"testing"
 
-	"github.com/go-oss/linters/linters/jsonmarshaller"
+	"github.com/go-oss/linters/jsonmarshaller"
 	"golang.org/x/tools/go/analysis/analysistest"
 )
 

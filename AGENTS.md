@@ -6,7 +6,7 @@
 
 `golang.org/x/tools/go/analysis` (`analysis.Analyzer`) ベースの Go カスタム linter を管理するマルチモジュール monorepo です。
 
-- 各 linter は `linters/<name>/` 配下に独立した `go.mod` を持ち、他の linter と依存関係を分離して単体で `go install` / ライブラリ import / バージョンタグ付け (`linters/<name>/vX.Y.Z`) が可能です。
+- 各 linter は `<name>/` 配下に独立した `go.mod` を持ち、他の linter と依存関係を分離して単体で `go install` / ライブラリ import / バージョンタグ付け (`<name>/vX.Y.Z`) が可能です。
 - リポジトリルートの `go.work` と `Makefile` によって、全 linter を横断した開発・テスト・ビルドを一括で行えます。
 
 ## ディレクトリ構成
@@ -18,25 +18,24 @@
 ├── README.md
 ├── go.work
 ├── .github/workflows/ci.yml
-└── linters/
-    └── <name>/                     # module github.com/go-oss/linters/linters/<name>
-        ├── README.md               # Linter の目的・使い方・検出/修正例
-        ├── doc.go                  # パッケージドキュメント
-        ├── go.mod
-        ├── go.sum
-        ├── <name>.go               # var Analyzer = &analysis.Analyzer{...}
-        ├── <name>_test.go          # analysistest によるテスト
-        ├── cmd/
-        │   └── <name>/
-        │       └── main.go         # singlechecker.Main(<name>.Analyzer)
-        └── testdata/
-            └── src/                # テストケースおよび .golden ファイル
+└── <name>/                         # module github.com/go-oss/linters/<name>
+    ├── README.md                   # Linter の目的・使い方・検出/修正例
+    ├── doc.go                      # パッケージドキュメント
+    ├── go.mod
+    ├── go.sum
+    ├── <name>.go                   # var Analyzer = &analysis.Analyzer{...}
+    ├── <name>_test.go              # analysistest によるテスト
+    ├── cmd/
+    │   └── <name>/
+    │       └── main.go             # singlechecker.Main(<name>.Analyzer)
+    └── testdata/
+        └── src/                    # テストケースおよび .golden ファイル
 ```
 
 ## 設計・実装規約
 
 1. **モジュール独立性と最小依存**
-   - 各 `linters/<name>` モジュールは他の `linters/*` モジュールに依存してはなりません。
+   - 各 `<name>` モジュールは他の linter モジュールに依存してはなりません。
    - 外部依存は原則として `golang.org/x/tools` と Go 標準ライブラリのみに留めてください。
 2. **命名規則の統一**
    - Go のパッケージ命名規約に合わせ、ディレクトリ名・パッケージ名・`Analyzer.Name`・CLI バイナリ名はすべて同一の小文字英数字（ハイフンやアンダースコアを含めない）に統一します（例: `jsonmarshaller`）。
@@ -55,16 +54,16 @@
 
 1. ディレクトリとモジュールを初期化する:
    ```sh
-   mkdir -p linters/<name>/cmd/<name> linters/<name>/testdata/src
-   cd linters/<name> && go mod init github.com/go-oss/linters/linters/<name>
+   mkdir -p <name>/cmd/<name> <name>/testdata/src
+   cd <name> && go mod init github.com/go-oss/linters/<name>
    ```
 2. ルートの `go.work` にモジュールを登録する:
    ```sh
-   go work use ./linters/<name>
+   go work use ./<name>
    ```
 3. `doc.go`, `<name>.go`, `cmd/<name>/main.go` を実装する。
 4. `<name>_test.go` と `testdata/src/` 配下のテストデータ（陽性ケース・陰性ケース・エッジケース・`.golden`）を作成する。
-5. `linters/<name>/README.md` を作成し、ルートの `README.md` の一覧テーブルに追記する。
+5. `<name>/README.md` を作成し、ルートの `README.md` の一覧テーブルに追記する。
 6. ルートで `make tidy` および `make all` を実行し、フォーマット・`go vet`・テストがすべて通ることを確認する。
 
 ## 開発コマンド
@@ -74,11 +73,11 @@
 - `make all`: フォーマット整形、`go vet`、全モジュールのテストを実行
 - `make test`: 全モジュールで `go test -race -v ./...` を実行
 - `make vet`: 全モジュールで `go vet ./...` を実行
-- `make fmt`: `gofmt -s -w linters` でコードを整形
+- `make fmt`: 全 linter モジュールディレクトリを `gofmt -s -w` で整形
 - `make fmt-check`: 未整形ファイルの有無を検査（CI 用）
 - `make fix`: 全モジュールで `go fix ./...` を適用
 - `make fix-check`: 全モジュールで `go fix -diff ./...` を検査（CI 用）
-- `make check-work`: `go.work` と `linters/*/go.mod` の整合性を検査（CI 用）
+- `make check-work`: `go.work` と `*/go.mod` の整合性を検査（CI 用）
 - `make tidy`: 全モジュールで `GOWORK=off go mod tidy` を実行し `go work sync` で同期
 - `make build`: 全 linter の CLI バイナリを `./bin/` にビルド
 
@@ -90,11 +89,11 @@
    ```sh
    make check-work fmt-check fix-check vet test
    ```
-2. 対象モジュールの `go.mod` に他の `linters/*` モジュールへの依存やローカル用の `replace` ディレクティブが含まれていないことを確認する。
-3. `linters/<name>/vX.Y.Z` 形式で SemVer タグを作成・push する（例: `linters/jsonmarshaller/v0.1.0`）:
+2. 対象モジュールの `go.mod` に他の linter モジュールへの依存やローカル用の `replace` ディレクティブが含まれていないことを確認する。
+3. `<name>/vX.Y.Z` 形式で SemVer タグを作成・push する（例: `jsonmarshaller/v0.1.0`）:
    ```sh
-   git tag linters/<name>/vX.Y.Z
-   git push origin linters/<name>/vX.Y.Z
+   git tag <name>/vX.Y.Z
+   git push origin <name>/vX.Y.Z
    ```
 4. 必要に応じて GitHub Releases を作成し、変更内容（CHANGELOG / リリースノート）を記載する。
-5. `go install github.com/go-oss/linters/linters/<name>/cmd/<name>@vX.Y.Z`（および `@latest`）でインストールできることを確認する。
+5. `go install github.com/go-oss/linters/<name>/cmd/<name>@vX.Y.Z`（および `@latest`）でインストールできることを確認する。

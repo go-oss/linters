@@ -52,7 +52,7 @@ jobs:
           go-version: '1.27'
       - name: Run golangci-lint
         run: |
-          for mod in linters/*/go.mod; do
+          for mod in */go.mod; do
             dir=$(dirname "$mod")
             echo "==> golangci-lint $dir"
             (cd "$dir" && go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest run ./...)
