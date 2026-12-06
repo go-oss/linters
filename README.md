@@ -9,6 +9,7 @@
 | --- | --- | --- | --- |
 | [jsonmarshaller](./jsonmarshaller) | `github.com/go-oss/linters/jsonmarshaller` | `encoding/json` (v1) で pointer receiver の `MarshalJSON` が実体渡しにより呼び出されない箇所を検知 | 対応 |
 | [capturewrite](./capturewrite) | `github.com/go-oss/linters/capturewrite` | クロージャから外側の関数で宣言されたローカル変数への直接書き込みを検知 | 非対応 |
+| [errswallow](./errswallow) | `github.com/go-oss/linters/errswallow` | キャプチャされた `error` 変数への書き込みが読まれる前に上書きされる dead store を検知 | 非対応 |
 
 ## 開発環境のセットアップ・コマンド
 
